@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Crypto Dashboard</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1220;--p1:#111a2e;--p2:#16223b;--line:#22304d;--ink:#eef3fb;--mute:#8ea0bf;--acc:#4da3ff;--up:#22c55e;--upbg:rgba(34,197,94,.14);--dn:#ef4444;--dnbg:rgba(239,68,68,.14);--gold:#f5b942}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.top{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1400px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.brand{font-weight:700;font-size:19px;margin-right:auto}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.live{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+.dot.err{background:var(--dn);animation:none}.dot.load{background:var(--acc)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:36px;padding:6px 12px;background:transparent;color:var(--mute)}
+.seg button.on{background:var(--acc);color:#fff}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--p2);color:var(--ink);padding:6px 12px;min-height:36px}
+button:hover{border-color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+main{max-width:1400px;margin:0 auto;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .l{font-size:12.5px;color:var(--mute)}
+.kpi .v{font-size:26px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:13px;margin-top:2px}
+.mood{height:8px;border-radius:4px;background:var(--dn);overflow:hidden;margin-top:10px}
+.mood i{display:block;height:100%;background:var(--up)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2 span{font-weight:400;font-size:12px;color:var(--mute)}
+.chart{position:relative}
+.chart svg{display:block;width:100%}
+.chart text{fill:var(--mute);font-size:11px}
+.chart .bar{cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:#0a0f1c;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:3}
+.movers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.movers{grid-template-columns:1fr}}
+.mv{padding:6px 4px;cursor:pointer;font-size:14px;border-radius:6px}
+.mvt{display:flex;justify-content:space-between;gap:8px}
+.mvb{height:8px;background:var(--p2);border-radius:4px;margin-top:4px;overflow:hidden}.mvb i{display:block;height:100%;border-radius:4px}.mv:hover{background:var(--p2)}
+.mv b{font-weight:600}
+.donutw{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.leg div{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.qr{display:grid;grid-template-columns:44px 1fr 48px;gap:8px;align-items:center;font-size:13px;padding:3px 0;cursor:pointer}
+.qr .t{height:10px;background:var(--p2);border-radius:5px;overflow:hidden;display:flex}.qr .t i{display:block;height:100%}
+.log{max-height:150px;overflow:auto;font-size:13px;margin-top:12px}
+.log div{padding:4px 0;border-bottom:1px dashed var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.filters input[type=search]{flex:1 1 200px}
+input,select{font:inherit;font-size:15px;background:var(--p2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:38px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-radius:20px;padding:4px 12px;min-height:32px;font-size:13px;color:var(--mute)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+label.ck{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+label.ck input{width:18px;height:18px;min-height:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+th{font-size:12.5px;color:var(--mute);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--p1)}
+th:hover{color:var(--ink)}
+th.on{color:var(--acc)}th.on::after{content:" ▼"}th.on.asc::after{content:" ▲"}
+tbody tr:hover td{background:var(--p2)}
+tr.hit td{background:rgba(77,163,255,.07)}
+tr.hit td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.pair{font-weight:700}.nm{color:var(--mute);font-size:13px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px}
+.pill.up{background:var(--upbg)}.pill.dn{background:var(--dnbg)}.pill.n{background:var(--p2);color:var(--mute)}
+.vb{display:inline-block;vertical-align:middle;width:60px;height:6px;background:var(--p2);border-radius:3px;margin-left:8px;overflow:hidden}
+.vb i{display:block;height:100%;background:var(--acc)}
+.spark{vertical-align:middle}
+.flash td{animation:fl 1.4s}
+@keyframes fl{from{background:rgba(245,185,66,.25)}}
+@media(prefers-reduced-motion:reduce){.dot,.flash td{animation:none}}
+.note{color:var(--mute);font-size:12.5px;margin-top:12px}
+@media(max-width:640px){
+ main{padding:10px}
+ .bar{padding:8px 10px;gap:6px 10px}
+ .brand{width:100%;font-size:17px}
+ .live{font-size:12px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .kpis .card:first-child{grid-column:1/-1}
+ .card{padding:11px}
+ .kpi .v{font-size:20px}
+ .filters input[type=search]{flex-basis:100%}
+ th,td{padding:8px 6px;font-size:13px}
+ th:nth-child(2),td:nth-child(2),th:nth-child(7),td:nth-child(7),th:nth-child(10),td:nth-child(10){display:none}
+ .vb{display:none}
+ .donutw svg{width:130px;height:130px}
+}
+.err{color:var(--dn)}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="top"><div class="bar">
+  <div class="brand">लाइव क्रिप्टो डैशबोर्ड<small>Live crypto pairs · हर 1 मिनट अपडेट · CoinGecko</small></div>
+  <div class="live" id="st"><span class="dot load"></span>लोड हो रहा है…</div>
+  <div class="live" id="upd"></div>
+  <div class="live" id="cd"></div>
+  <div class="seg" id="thrSeg" title="स्क्रीन की % शर्त"><button data-t="1">1%</button><button data-t="2">2%</button><button data-t="3">3%</button></div>
+  <label class="ck"><input type="checkbox" id="snd">आवाज़ अलर्ट</label>
+  <button id="now" type="button">↻ अभी अपडेट</button>
+</div></div>
+
+<main>
+<section class="kpis">
+  <div class="card kpi"><div class="l">स्क्रीन में पास (Vol &gt; $<span id="kVolL">10</span>M, |बदलाव| &gt; <span id="kThrL">1</span>%)</div><div class="v" id="kHit" style="color:var(--gold)">—</div><div class="s nm" id="kHitS">कुल पेयर्स में से</div></div>
+  <div class="card kpi"><div class="l">Bitcoin (BTC/USD)</div><div class="v" id="kBtc">—</div><div class="s" id="kBtcS">—</div></div>
+  <div class="card kpi"><div class="l">Ethereum (ETH/USD)</div><div class="v" id="kEth">—</div><div class="s" id="kEthS">—</div></div>
+  <div class="card kpi"><div class="l">बाज़ार का मूड (24 कॉइन, USD)</div><div class="v" id="kMood">—</div><div class="mood"><i id="kMoodBar" style="width:50%"></i></div></div>
+  <div class="card kpi"><div class="l">कुल 24h वॉल्यूम (USD)</div><div class="v" id="kVol">—</div><div class="s nm">24 कॉइन, सभी एक्सचेंज</div></div>
+</section>
+
+<section class="grid">
+  <div class="card chart" id="chartCard">
+    <h2>24h बदलाव, कॉइन के हिसाब से (USD) <span>बार पर क्लिक करें → नीचे टेबल फ़िल्टर</span></h2>
+    <svg id="chart" height="300" role="img" aria-label="24 hour change by coin"></svg>
+    <div class="tip" id="tip"></div>
+  </div>
+  <div class="card">
+    <div class="movers">
+      <div><h2 class="up">▲ टॉप गेनर्स <span>24h, USD</span></h2><div id="gain"></div></div>
+      <div><h2 class="dn">▼ टॉप लूज़र्स <span>24h, USD</span></h2><div id="lose"></div></div>
+    </div>
+    <h2 style="margin-top:14px">सिग्नल लॉग <span>स्क्रीन में आए/गए (इस सेशन में)</span></h2>
+    <div class="log" id="log"><div class="nm" id="logPh">अभी तक कोई बदलाव नहीं।</div></div>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="card chart" id="volCard">
+    <h2>24h वॉल्यूम, कॉइन के हिसाब से (USD) <span>सुनहरी लाइन = आपकी वॉल्यूम सीमा</span></h2>
+    <svg id="vchart" height="300" role="img" aria-label="24 hour volume by coin"></svg>
+    <div class="tip" id="vtip"></div>
+  </div>
+  <div class="card">
+    <h2>स्क्रीन का हाल <span>सभी पेयर्स</span></h2>
+    <div class="donutw"><svg id="donut" viewBox="0 0 120 120" width="170" height="170"></svg>
+    <div class="leg" id="leg"></div></div>
+    <h2 style="margin-top:14px">करेंसी के हिसाब से पास <span>पेयर्स</span></h2>
+    <div id="byq"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>सभी पेयर्स <span id="cnt"></span></h2>
+  <div class="filters">
+    <input id="q" type="search" placeholder="खोजें: BTC, Solana, AUD…" aria-label="Search">
+    <div class="chips" id="curChips"></div>
+    <select id="dir" aria-label="Direction"><option value="">ऊपर + नीचे</option><option value="up">सिर्फ़ ऊपर ▲</option><option value="down">सिर्फ़ नीचे ▼</option></select>
+    <label class="ck">Min Vol $<input id="vol" type="number" min="0" step="1" value="10" style="width:80px">M</label>
+    <label class="ck"><input id="only" type="checkbox">सिर्फ़ स्क्रीन वाले</label>
+    <button id="reset" type="button">रीसेट</button>
+  </div>
+  <div class="scroll">
+  <table>
+    <thead><tr>
+      <th data-k="pair">पेयर</th><th data-k="name">नाम</th><th data-k="price">कीमत</th>
+      <th data-k="h1">1h %</th><th data-k="chg" class="on">24h %</th><th data-k="d7">7d %</th>
+      <th data-k="range">24h रेंज (USD)</th><th data-k="volusd">24h वॉल्यूम ($)</th><th data-k="sig">सिग्नल</th><th data-k="spark">7 दिन</th>
+    </tr></thead>
+    <tbody id="tb"><tr><td colspan="10">लोड हो रहा है…</td></tr></tbody>
+  </table>
+  </div>
+  <p class="note">सुनहरी लाइन = आपकी स्क्रीन में पास (24h वॉल्यूम ऊपर दी गई सीमा से ज़्यादा और 24h बदलाव % शर्त से ज़्यादा)। "तेज़ी/मंदी" सिर्फ़ इसी शर्त का लेबल है, खरीद-बिक्री की सलाह नहीं। वॉल्यूम = सभी एक्सचेंजों का कुल कॉइन वॉल्यूम (एक पेयर का नहीं)। 1h, 7d, रेंज और 7 दिन का ग्राफ़ USD में है। डेटा: CoinGecko मुफ़्त API। यह निवेश सलाह नहीं है।</p>
+</section>
+</main>
+
+<script>
+{
+const COINS=[["BTC","bitcoin","Bitcoin"],["ETH","ethereum","Ethereum"],["SOL","solana","Solana"],["XRP","ripple","XRP"],["BNB","binancecoin","BNB"],["DOGE","dogecoin","Dogecoin"],["ADA","cardano","Cardano"],["TRX","tron","TRON"],["AVAX","avalanche-2","Avalanche"],["LINK","chainlink","Chainlink"],["DOT","polkadot","Polkadot"],["LTC","litecoin","Litecoin"],["BCH","bitcoin-cash","Bitcoin Cash"],["SHIB","shiba-inu","Shiba Inu"],["XLM","stellar","Stellar"],["HBAR","hedera-hashgraph","Hedera"],["NEAR","near","NEAR Protocol"],["ATOM","cosmos","Cosmos"],["ETC","ethereum-classic","Ethereum Classic"],["TON","the-open-network","Toncoin"],["SUI","sui","Sui"],["UNI","uniswap","Uniswap"],["PEPE","pepe","Pepe"],["USDT","tether","Tether (stablecoin)"]];
+const ALLQ=["USD","AUD","EUR","GBP","JPY","CAD","INR"];
+const PAIRS={BTC:ALLQ,ETH:[...ALLQ,"BTC"],SOL:["USD","AUD"],XRP:["USD","AUD"],DOGE:["USD","AUD"],ADA:["USD","AUD"],LINK:["USD","AUD"],LTC:["USD","AUD"]};
+const QUOTES=["USD","AUD","EUR","GBP","JPY","CAD","INR","BTC"];
+const IDS=COINS.map(c=>c[1]).join(",");
+const U1="https://api.coingecko.com/api/v3/simple/price?ids="+IDS+"&vs_currencies=usd,aud,eur,gbp,jpy,cad,inr,btc&include_24hr_vol=true&include_24hr_change=true";
+const U2="https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids="+IDS+"&price_change_percentage=1h,24h,7d&sparkline=true&per_page=50";
+const $=id=>document.getElementById(id);
+const S={thr:1,vol:10,q:"",cur:"",dir:"",only:false,coin:"",sortK:"chg",asc:false,snd:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem("cdash2")||"{}"))}catch(e){}
+S.coin="";
+const save=()=>{try{localStorage.setItem("cdash2",JSON.stringify(S))}catch(e){}};
+let rows=[],mk={},prevHit=null,prevPrice={},next=0,firstOk=false;
+
+const fmtP=(v,q)=>{if(v==null)return"—";const a=Math.abs(v);const d=q==="BTC"?6:a>=1000?2:a>=1?3:a>=0.01?4:8;return v.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:Math.min(d,2)})};
+const fmtV=v=>{if(v==null)return"—";const a=Math.abs(v);return a>=1e12?(v/1e12).toFixed(2)+"T":a>=1e9?(v/1e9).toFixed(2)+"B":a>=1e6?(v/1e6).toFixed(1)+"M":a>=1e3?(v/1e3).toFixed(1)+"K":v.toFixed(0)};
+const pct=v=>v==null?"—":(v>0?"+":"")+v.toFixed(2)+"%";
+const cls=v=>v>0?"up":v<0?"dn":"";
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+/* controls */
+const segBtns=[...$("thrSeg").querySelectorAll("button")];
+const curChips=$("curChips");
+["","USD","AUD","EUR","GBP","JPY","CAD","INR","BTC"].forEach(q=>{const b=el("button","chip",q||"सभी");b.type="button";b.dataset.q=q;b.onclick=()=>{S.cur=q;S.coin="";sync();render()};curChips.appendChild(b)});
+function sync(){
+  segBtns.forEach(b=>b.classList.toggle("on",+b.dataset.t===+S.thr));
+  [...curChips.children].forEach(b=>b.classList.toggle("on",b.dataset.q===S.cur));
+  $("q").value=S.coin||S.q;$("dir").value=S.dir;$("vol").value=S.vol;$("only").checked=S.only;$("snd").checked=S.snd;
+  $("kThrL").textContent=S.thr;$("kVolL").textContent=S.vol;save();
+}
+segBtns.forEach(b=>b.onclick=()=>{S.thr=+b.dataset.t;sync();render()});
+$("q").oninput=e=>{S.q=e.target.value;S.coin="";save();render()};
+$("dir").onchange=e=>{S.dir=e.target.value;sync();render()};
+$("vol").oninput=e=>{S.vol=+e.target.value||0;sync();render()};
+$("only").onchange=e=>{S.only=e.target.checked;sync();render()};
+$("snd").onchange=e=>{S.snd=e.target.checked;sync();if(S.snd)beep(660)};
+$("reset").onclick=()=>{Object.assign(S,{q:"",cur:"",dir:"",only:false,coin:"",vol:10});sync();render()};
+$("now").onclick=()=>load();
+document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(S.sortK===k)S.asc=!S.asc;else{S.sortK=k;S.asc=(k==="pair"||k==="name")}save();render()});
+
+let actx=null;
+function beep(f){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.35);o.start();o.stop(actx.currentTime+.35)}catch(e){}}
+
+function build(sp){
+  const out=[];
+  for(const [sym,id,name] of COINS){const c=sp[id];if(!c)continue;const m=mk[id]||{};
+    for(const q of (PAIRS[sym]||["USD"])){const k=q.toLowerCase();
+      out.push({pair:sym+"/"+q,sym,id,q,name,price:c[k]??null,chg:c[k+"_24h_change"]??null,volusd:c.usd_24h_vol??null,
+        h1:m.price_change_percentage_1h_in_currency??null,d7:m.price_change_percentage_7d_in_currency??null,
+        lo:m.low_24h??null,hi:m.high_24h??null,cur:m.current_price??c.usd??null,spark:(m.sparkline_in_7d&&m.sparkline_in_7d.price)||null})}}
+  return out;
+}
+const isHit=r=>r.sym!=="USDT"&&r.chg!=null&&r.volusd!=null&&r.volusd>S.vol*1e6&&Math.abs(r.chg)>S.thr;
+const sigOf=r=>!isHit(r)?0:r.chg>0?1:-1;
+
+function sparkSvg(p,up){
+  if(!p||p.length<2)return null;const w=90,h=26,step=Math.max(1,Math.floor(p.length/60));const pts=p.filter((_,i)=>i%step===0);
+  const mn=Math.min(...pts),mx=Math.max(...pts),r=mx-mn||1;
+  const d=pts.map((v,i)=>(i*(w/(pts.length-1))).toFixed(1)+","+(h-2-((v-mn)/r)*(h-4)).toFixed(1)).join(" ");
+  const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("width",w);s.setAttribute("height",h);s.setAttribute("class","spark");
+  const pl=document.createElementNS("http://www.w3.org/2000/svg","polyline");pl.setAttribute("points",d);pl.setAttribute("fill","none");pl.setAttribute("stroke",up?"#22c55e":"#ef4444");pl.setAttribute("stroke-width","1.5");s.appendChild(pl);return s;
+}
+
+function kpis(){
+  const usd=rows.filter(r=>r.q==="USD"&&r.sym!=="USDT");
+  const hits=rows.filter(isHit);$("kHit").textContent=hits.length;$("kHitS").textContent=rows.length+" पेयर्स में से · "+hits.filter(r=>r.chg>0).length+" ▲ / "+hits.filter(r=>r.chg<0).length+" ▼";
+  for(const [s,v,ss] of [["BTC","kBtc","kBtcS"],["ETH","kEth","kEthS"]]){const r=rows.find(x=>x.pair===s+"/USD");if(!r)continue;$(v).textContent="$"+fmtP(r.price,"USD");const e=$(ss);e.textContent="24h "+pct(r.chg)+(r.h1!=null?" · 1h "+pct(r.h1):"");e.className="s "+cls(r.chg)}
+  const up=usd.filter(r=>r.chg>0).length,dn=usd.filter(r=>r.chg<0).length;
+  $("kMood").textContent=up+" ▲  "+dn+" ▼";$("kMood").className="v "+(up>dn?"up":dn>up?"dn":"");$("kMoodBar").style.width=(usd.length?up/usd.length*100:50)+"%";
+  $("kVol").textContent="$"+fmtV(usd.reduce((a,r)=>a+(r.volusd||0),0));
+}
+
+function movers(){
+  const usd=rows.filter(r=>r.q==="USD"&&r.sym!=="USDT"&&r.chg!=null).sort((a,b)=>b.chg-a.chg);
+  const mx=Math.max(.01,...usd.map(r=>Math.abs(r.chg)));
+  const fill=(box,list)=>{box.textContent="";for(const r of list){const d=el("div","mv");const t=el("div","mvt");t.appendChild(el("b",null,r.sym));t.appendChild(el("span",cls(r.chg),pct(r.chg)));d.appendChild(t);const tr=el("div","mvb");const i=el("i");i.style.width=Math.max(3,Math.abs(r.chg)/mx*100)+"%";i.style.background=r.chg>=0?"var(--up)":"var(--dn)";tr.appendChild(i);d.appendChild(tr);d.title=r.name+" $"+fmtP(r.price,"USD");d.onclick=()=>pick(r.sym);box.appendChild(d)}};
+  fill($("gain"),usd.slice(0,5));fill($("lose"),usd.slice(-5).reverse());
+}
+
+function pick(sym){S.coin=sym;S.cur="";S.q="";sync();$("q").value=sym+"/";render();document.querySelector("table").scrollIntoView({behavior:"smooth",block:"start"})}
+
+function chart(){
+  const svg=$("chart"),W=svg.clientWidth||600,H=W<500?230:300,pad={l:8,r:8,t:14,b:34};
+  const data=rows.filter(r=>r.q==="USD"&&r.sym!=="USDT"&&r.chg!=null).sort((a,b)=>b.chg-a.chg);
+  while(svg.firstChild)svg.removeChild(svg.firstChild);svg.setAttribute("height",H);if(!data.length)return;
+  const NS="http://www.w3.org/2000/svg",mk2=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  const m=Math.max(S.thr*1.5,...data.map(r=>Math.abs(r.chg)));const y=v=>pad.t+(H-pad.t-pad.b)/2*(1-v/m);
+  const bw=(W-pad.l-pad.r)/data.length;
+  for(const t of [S.thr,-S.thr]){mk2("line",{x1:pad.l,x2:W-pad.r,y1:y(t),y2:y(t),stroke:"#f5b942","stroke-dasharray":"4 4","stroke-width":1,opacity:.7})}
+  mk2("line",{x1:pad.l,x2:W-pad.r,y1:y(0),y2:y(0),stroke:"#22304d"});
+  const tx=mk2("text",{x:W-pad.r,y:y(S.thr)-4,"text-anchor":"end"});tx.textContent="+"+S.thr+"% शर्त";
+  const tip=$("tip");
+  data.forEach((r,i)=>{const x=pad.l+i*bw+bw*.15,w=bw*.7,y0=y(0),y1=y(r.chg);const hit=isHit(r);
+    const b=mk2("rect",{x,y:Math.min(y0,y1),width:Math.max(1,w),height:Math.max(1,Math.abs(y1-y0)),rx:2,fill:r.chg>=0?"#22c55e":"#ef4444",opacity:hit?1:.45,class:"bar"});
+    if(hit)mk2("rect",{x:x-1,y:Math.min(y0,y1)-1,width:w+2,height:Math.abs(y1-y0)+2,fill:"none",stroke:"#f5b942","stroke-width":1.2,rx:2,"pointer-events":"none"});
+    const lb=mk2("text",{x:x+w/2,y:H-pad.b+14,"text-anchor":"middle"});lb.textContent=r.sym;if(bw<26){lb.setAttribute("transform","rotate(-60 "+(x+w/2)+" "+(H-pad.b+14)+")");lb.setAttribute("text-anchor","end")}
+    b.addEventListener("mousemove",e=>{const c=$("chartCard").getBoundingClientRect();tip.textContent=r.name+" · $"+fmtP(r.price,"USD")+" · 24h "+pct(r.chg)+" · Vol $"+fmtV(r.volusd)+(hit?" · स्क्रीन ✓":"");let lx=e.clientX-c.left+12;if(lx>c.width-tip.offsetWidth-8)lx=e.clientX-c.left-tip.offsetWidth-12;tip.style.left=lx+"px";tip.style.top=(e.clientY-c.top-34)+"px";tip.style.opacity=1});
+    b.addEventListener("mouseleave",()=>tip.style.opacity=0);
+    b.addEventListener("click",()=>pick(r.sym));
+  });
+}
+
+function table(){
+  const q=(S.coin?S.coin+"/":S.q).trim().toLowerCase();
+  let v=rows.filter(r=>(!q||(r.pair+" "+r.name).toLowerCase().includes(q))&&(!S.cur||r.q===S.cur)&&(!S.dir||(S.dir==="up"?r.chg>0:r.chg<0))&&(!S.only||isHit(r)));
+  const val=r=>S.sortK==="sig"?sigOf(r)*1000+(r.chg||0):S.sortK==="range"?(r.hi&&r.lo?(r.cur-r.lo)/((r.hi-r.lo)||1):null):S.sortK==="spark"?r.d7:r[S.sortK];
+  v.sort((a,b)=>{let x=val(a),y=val(b);if(typeof x==="string")return S.asc?x.localeCompare(y):y.localeCompare(x);x=x??-Infinity;y=y??-Infinity;return S.asc?x-y:y-x});
+  document.querySelectorAll("th").forEach(th=>{th.classList.toggle("on",th.dataset.k===S.sortK);th.classList.toggle("asc",th.dataset.k===S.sortK&&S.asc)});
+  $("cnt").textContent=v.length+" / "+rows.length+" दिख रहे हैं";
+  const maxV=Math.max(1,...rows.map(r=>r.volusd||0));
+  const tb=$("tb");tb.textContent="";
+  if(!v.length){const tr=tb.insertRow(),td=tr.insertCell();td.colSpan=10;td.textContent="इन फ़िल्टर से कोई पेयर नहीं मिला।";return}
+  for(const r of v){const tr=tb.insertRow();const hit=isHit(r);if(hit)tr.className="hit";
+    if(prevPrice[r.pair]!=null&&prevPrice[r.pair]!==r.price)tr.classList.add("flash");
+    const td=(x,c)=>{const t=tr.insertCell();if(x instanceof Node)t.appendChild(x);else t.textContent=x;if(c)t.className=c;return t};
+    td(r.pair,"pair");td(r.name,"nm");td(fmtP(r.price,r.q));
+    td(pct(r.h1),cls(r.h1));
+    const c=td(el("span","pill "+(r.chg>0?"up":r.chg<0?"dn":"n"),(r.chg>0?"▲ ":r.chg<0?"▼ ":"")+pct(r.chg)));
+    td(pct(r.d7),cls(r.d7));
+    if(r.hi!=null&&r.lo!=null){const w=el("span");w.textContent="$"+fmtP(r.lo,"USD")+" – $"+fmtP(r.hi,"USD");const vb=el("span","vb");const i=el("i");i.style.width=Math.max(3,Math.min(100,(r.cur-r.lo)/((r.hi-r.lo)||1)*100))+"%";i.style.background="var(--gold)";vb.appendChild(i);w.appendChild(vb);td(w)}else td("—");
+    {const w=el("span",null,"$"+fmtV(r.volusd));const vb=el("span","vb");const i=el("i");i.style.width=Math.max(2,Math.sqrt((r.volusd||0)/maxV)*100)+"%";vb.appendChild(i);w.appendChild(vb);td(w)}
+    const sg=sigOf(r);td(el("span","pill "+(sg>0?"up":sg<0?"dn":"n"),sg>0?"तेज़ी ✓":sg<0?"मंदी ✓":"—"));
+    const sp=sparkSvg(r.spark,(r.d7??0)>=0);td(sp||"—");
+  }
+}
+
+function logChanges(){
+  const now=new Set(rows.filter(isHit).map(r=>r.pair));
+  if(prevHit){const t=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});const box=$("log");let added=0;
+    for(const p of now)if(!prevHit.has(p)){const r=rows.find(x=>x.pair===p);const d=el("div",null,t+"  ✚ "+p+" स्क्रीन में आया ("+pct(r.chg)+")");d.className=r.chg>0?"up":"dn";box.prepend(d);added++}
+    for(const p of prevHit)if(!now.has(p)){box.prepend(el("div","nm",t+"  ✖ "+p+" स्क्रीन से बाहर"))}
+    const ph=$("logPh");if(ph&&box.children.length>1)ph.remove();
+    if(added&&S.snd)beep(880);
+  }
+  prevHit=now;
+}
+
+function vchart(){
+  const svg=$("vchart"),W=svg.clientWidth||600,H=W<500?230:300,pad={l:8,r:8,t:14,b:34},NS="http://www.w3.org/2000/svg";
+  while(svg.firstChild)svg.removeChild(svg.firstChild);svg.setAttribute("height",H);
+  const data=rows.filter(r=>r.q==="USD"&&r.sym!=="USDT"&&r.volusd!=null).sort((a,b)=>b.volusd-a.volusd);if(!data.length)return;
+  const mk2=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  const lmin=Math.log10(Math.max(1e5,Math.min(...data.map(r=>r.volusd))/2)),lmax=Math.log10(Math.max(...data.map(r=>r.volusd)));
+  const y=v=>pad.t+(H-pad.t-pad.b)*(1-(Math.log10(Math.max(v,10**lmin))-lmin)/((lmax-lmin)||1));
+  const bw=(W-pad.l-pad.r)/data.length,tip=$("vtip");
+  [1e6,1e7,1e8,1e9,1e10].forEach(g=>{if(Math.log10(g)<lmin||Math.log10(g)>lmax)return;mk2("line",{x1:pad.l,x2:W-pad.r,y1:y(g),y2:y(g),stroke:"#22304d"});const t=mk2("text",{x:pad.l+2,y:y(g)-3});t.textContent="$"+fmtV(g)});
+  const th=S.vol*1e6;if(th>0&&Math.log10(th)>=lmin){mk2("line",{x1:pad.l,x2:W-pad.r,y1:y(th),y2:y(th),stroke:"#f5b942","stroke-dasharray":"4 4"});const t=mk2("text",{x:W-pad.r,y:y(th)-4,"text-anchor":"end"});t.textContent="$"+S.vol+"M सीमा"}
+  data.forEach((r,i)=>{const x=pad.l+i*bw+bw*.15,w=bw*.7,yy=y(r.volusd),hit=isHit(r);
+    const b=mk2("rect",{x,y:yy,width:Math.max(1,w),height:Math.max(1,H-pad.b-yy),rx:2,fill:"#4da3ff",opacity:r.volusd>th?.95:.35,class:"bar"});
+    if(hit)mk2("rect",{x:x-1,y:yy-1,width:w+2,height:H-pad.b-yy+2,fill:"none",stroke:"#f5b942","stroke-width":1.2,rx:2,"pointer-events":"none"});
+    const lb=mk2("text",{x:x+w/2,y:H-pad.b+14,"text-anchor":"middle"});lb.textContent=r.sym;if(bw<26){lb.setAttribute("transform","rotate(-60 "+(x+w/2)+" "+(H-pad.b+14)+")");lb.setAttribute("text-anchor","end")}
+    b.addEventListener("mousemove",e=>{const c=$("volCard").getBoundingClientRect();tip.textContent=r.name+" · Vol $"+fmtV(r.volusd)+" · 24h "+pct(r.chg)+(hit?" · स्क्रीन ✓":"");let lx=e.clientX-c.left+12;if(lx>c.width-tip.offsetWidth-8)lx=e.clientX-c.left-tip.offsetWidth-12;tip.style.left=lx+"px";tip.style.top=(e.clientY-c.top-34)+"px";tip.style.opacity=1});
+    b.addEventListener("mouseleave",()=>tip.style.opacity=0);b.addEventListener("click",()=>pick(r.sym));
+  });
+}
+function donut(){
+  const up=rows.filter(r=>isHit(r)&&r.chg>0).length,dn=rows.filter(r=>isHit(r)&&r.chg<0).length,no=rows.length-up-dn;
+  const svg=$("donut"),NS="http://www.w3.org/2000/svg";while(svg.firstChild)svg.removeChild(svg.firstChild);
+  const parts=[[up,"#22c55e","तेज़ी (पास)"],[dn,"#ef4444","मंदी (पास)"],[no,"#2a3a5c","शर्त पूरी नहीं"]];const C=2*Math.PI*48;let off=0;
+  for(const [n,c] of parts){if(!n)continue;const e=document.createElementNS(NS,"circle");const L=n/rows.length*C;
+    for(const [k,v] of Object.entries({cx:60,cy:60,r:48,fill:"none",stroke:c,"stroke-width":16,"stroke-dasharray":L+" "+(C-L),"stroke-dashoffset":-off,transform:"rotate(-90 60 60)"}))e.setAttribute(k,v);svg.appendChild(e);off+=L}
+  const t=document.createElementNS(NS,"text");t.setAttribute("x",60);t.setAttribute("y",58);t.setAttribute("text-anchor","middle");t.setAttribute("fill","#eef3fb");t.setAttribute("font-size","22");t.setAttribute("font-weight","700");t.textContent=up+dn;svg.appendChild(t);
+  const t2=document.createElementNS(NS,"text");t2.setAttribute("x",60);t2.setAttribute("y",76);t2.setAttribute("text-anchor","middle");t2.setAttribute("fill","#8ea0bf");t2.setAttribute("font-size","10");t2.textContent="/ "+rows.length+" पास";svg.appendChild(t2);
+  const leg=$("leg");leg.textContent="";for(const [n,c,l] of parts){const d=el("div");const i=el("i");i.style.background=c;d.appendChild(i);d.appendChild(document.createTextNode(l+": "+n));leg.appendChild(d)}
+  const box=$("byq");box.textContent="";
+  for(const q of QUOTES){const rs=rows.filter(r=>r.q===q);if(!rs.length)continue;const u=rs.filter(r=>isHit(r)&&r.chg>0).length,d=rs.filter(r=>isHit(r)&&r.chg<0).length;
+    const row=el("div","qr");row.appendChild(el("b",null,q));const t=el("div","t");const a=el("i");a.style.width=u/rs.length*100+"%";a.style.background="var(--up)";const b=el("i");b.style.width=d/rs.length*100+"%";b.style.background="var(--dn)";t.appendChild(a);t.appendChild(b);row.appendChild(t);row.appendChild(el("span","nm",(u+d)+"/"+rs.length));row.onclick=()=>{S.cur=q;S.coin="";S.q="";sync();render()};box.appendChild(row)}
+}
+function render(){if(!rows.length)return;kpis();movers();chart();vchart();donut();table()}
+
+async function load(){
+  $("st").innerHTML='<span class="dot load"></span>अपडेट हो रहा है…';
+  try{
+    const [a,b]=await Promise.allSettled([fetch(U1,{cache:"no-store"}),fetch(U2,{cache:"no-store"})]);
+    if(a.status!=="fulfilled"||!a.value.ok)throw new Error(a.status==="fulfilled"?("HTTP "+a.value.status+(a.value.status===429?" (रिक्वेस्ट लिमिट)":"")):"इंटरनेट/कनेक्शन");
+    const sp=await a.value.json();
+    if(b.status==="fulfilled"&&b.value.ok){try{const arr=await b.value.json();if(Array.isArray(arr))mk=Object.fromEntries(arr.map(x=>[x.id,x]))}catch(e){}}
+    prevPrice=Object.fromEntries(rows.map(r=>[r.pair,r.price]));
+    rows=build(sp);if(!rows.length)throw new Error("खाली जवाब");
+    render();logChanges();firstOk=true;
+    $("st").innerHTML='<span class="dot"></span>लाइव';
+    $("upd").textContent="अपडेट: "+new Date().toLocaleTimeString("en-IN");
+  }catch(e){const s=$("st");s.innerHTML='<span class="dot err"></span>';s.appendChild(el("span","err","अपडेट नहीं हुआ: "+e.message+" · 1 मिनट में फिर कोशिश"))}
+  next=Date.now()+60000;
+}
+setInterval(()=>{if(!next)return;const s=Math.max(0,Math.round((next-Date.now())/1000));$("cd").textContent="अगला अपडेट "+s+"s";if(Date.now()>=next){next=Date.now()+60000;load()}},1000);
+const ro=new ResizeObserver(()=>{if(rows.length){chart();vchart()}});ro.observe($("chartCard"));ro.observe($("volCard"));
+sync();load();
+}
+</script>
+</body>
+</html>
