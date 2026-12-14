@@ -53,7 +53,7 @@ h2 span{font-weight:400;font-size:12px;color:var(--mute)}
 .mv b{font-weight:600}
 .donutw{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .leg div{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.qr{display:grid;grid-template-columns:44px 1fr 48px;gap:8px;align-items:center;font-size:13px;padding:3px 0;cursor:pointer}
+.qr{display:grid;grid-template-columns:44px 1fr 56px;gap:8px;align-items:center;font-size:13px;padding:3px 0;cursor:pointer}
 .qr .t{height:10px;background:var(--p2);border-radius:5px;overflow:hidden;display:flex}.qr .t i{display:block;height:100%}
 .log{max-height:150px;overflow:auto;font-size:13px;margin-top:12px}
 .log div{padding:4px 0;border-bottom:1px dashed var(--line)}
@@ -151,7 +151,7 @@ a{color:var(--acc)}
     <h2>Screen status <span>All pairs</span></h2>
     <div class="donutw"><svg id="donut" viewBox="0 0 120 120" width="170" height="170"></svg>
     <div class="leg" id="leg"></div></div>
-    <h2 style="margin-top:14px">Passing by quote currency <span>pairs</span></h2>
+    <h2 style="margin-top:14px">Pairs passing, by quote currency <span>passing / total pairs in that currency</span></h2>
     <div id="byq"></div>
   </div>
 </section>
@@ -348,7 +348,7 @@ function donut(){
   const leg=$("leg");leg.textContent="";for(const [n,c,l] of parts){const d=el("div");const i=el("i");i.style.background=c;d.appendChild(i);d.appendChild(document.createTextNode(l+": "+n));leg.appendChild(d)}
   const box=$("byq");box.textContent="";
   for(const q of QUOTES){const rs=rows.filter(r=>r.q===q);if(!rs.length)continue;const u=rs.filter(r=>isHit(r)&&r.chg>0).length,d=rs.filter(r=>isHit(r)&&r.chg<0).length;
-    const row=el("div","qr");row.appendChild(el("b",null,q));const t=el("div","t");const a=el("i");a.style.width=u/rs.length*100+"%";a.style.background="var(--up)";const b=el("i");b.style.width=d/rs.length*100+"%";b.style.background="var(--dn)";t.appendChild(a);t.appendChild(b);row.appendChild(t);row.appendChild(el("span","nm",(u+d)+"/"+rs.length));row.onclick=()=>{S.cur=q;S.coin="";S.q="";sync();render()};box.appendChild(row)}
+    const row=el("div","qr");row.appendChild(el("b",null,q));const t=el("div","t");const a=el("i");a.style.width=u/rs.length*100+"%";a.style.background="var(--up)";const b=el("i");b.style.width=d/rs.length*100+"%";b.style.background="var(--dn)";t.appendChild(a);t.appendChild(b);row.appendChild(t);row.appendChild(el("span","nm",(u+d)+" of "+rs.length));row.onclick=()=>{S.cur=q;S.coin="";S.q="";sync();render()};box.appendChild(row)}
 }
 function render(){if(!rows.length)return;kpis();movers();chart();vchart();donut();table()}
 
