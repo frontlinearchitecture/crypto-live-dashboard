@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -107,76 +107,76 @@ a{color:var(--acc)}
 </head>
 <body>
 <div class="top"><div class="bar">
-  <div class="brand">लाइव क्रिप्टो डैशबोर्ड<small>Live crypto pairs · हर 1 मिनट अपडेट · CoinGecko</small></div>
-  <div class="live" id="st"><span class="dot load"></span>लोड हो रहा है…</div>
+  <div class="brand">Crypto Live Dashboard<small>Live crypto pairs · updates every 1 minute · CoinGecko</small></div>
+  <div class="live" id="st"><span class="dot load"></span>Loading…</div>
   <div class="live" id="upd"></div>
   <div class="live" id="cd"></div>
-  <div class="seg" id="thrSeg" title="स्क्रीन की % शर्त"><button data-t="1">1%</button><button data-t="2">2%</button><button data-t="3">3%</button></div>
-  <label class="ck"><input type="checkbox" id="snd">आवाज़ अलर्ट</label>
-  <button id="now" type="button">↻ अभी अपडेट</button>
+  <div class="seg" id="thrSeg" title="Screen % condition"><button data-t="1">1%</button><button data-t="2">2%</button><button data-t="3">3%</button></div>
+  <label class="ck"><input type="checkbox" id="snd">Sound alert</label>
+  <button id="now" type="button">↻ Refresh now</button>
 </div></div>
 
 <main>
 <section class="kpis">
-  <div class="card kpi"><div class="l">स्क्रीन में पास (Vol &gt; $<span id="kVolL">10</span>M, |बदलाव| &gt; <span id="kThrL">1</span>%)</div><div class="v" id="kHit" style="color:var(--gold)">—</div><div class="s nm" id="kHitS">कुल पेयर्स में से</div></div>
+  <div class="card kpi"><div class="l">Pass screen (Vol &gt; $<span id="kVolL">10</span>M, |change| &gt; <span id="kThrL">1</span>%)</div><div class="v" id="kHit" style="color:var(--gold)">—</div><div class="s nm" id="kHitS">of total pairs</div></div>
   <div class="card kpi"><div class="l">Bitcoin (BTC/USD)</div><div class="v" id="kBtc">—</div><div class="s" id="kBtcS">—</div></div>
   <div class="card kpi"><div class="l">Ethereum (ETH/USD)</div><div class="v" id="kEth">—</div><div class="s" id="kEthS">—</div></div>
-  <div class="card kpi"><div class="l">बाज़ार का मूड (24 कॉइन, USD)</div><div class="v" id="kMood">—</div><div class="mood"><i id="kMoodBar" style="width:50%"></i></div></div>
-  <div class="card kpi"><div class="l">कुल 24h वॉल्यूम (USD)</div><div class="v" id="kVol">—</div><div class="s nm">24 कॉइन, सभी एक्सचेंज</div></div>
+  <div class="card kpi"><div class="l">Market mood (24 coins, USD)</div><div class="v" id="kMood">—</div><div class="mood"><i id="kMoodBar" style="width:50%"></i></div></div>
+  <div class="card kpi"><div class="l">Total 24h volume (USD)</div><div class="v" id="kVol">—</div><div class="s nm">24 coins, all exchanges</div></div>
 </section>
 
 <section class="grid">
   <div class="card chart" id="chartCard">
-    <h2>24h बदलाव, कॉइन के हिसाब से (USD) <span>बार पर क्लिक करें → नीचे टेबल फ़िल्टर</span></h2>
+    <h2>24h change by coin (USD) <span>Click a bar → filters the table</span></h2>
     <svg id="chart" height="300" role="img" aria-label="24 hour change by coin"></svg>
     <div class="tip" id="tip"></div>
   </div>
   <div class="card">
     <div class="movers">
-      <div><h2 class="up">▲ टॉप गेनर्स <span>24h, USD</span></h2><div id="gain"></div></div>
-      <div><h2 class="dn">▼ टॉप लूज़र्स <span>24h, USD</span></h2><div id="lose"></div></div>
+      <div><h2 class="up">▲ Top gainers <span>24h, USD</span></h2><div id="gain"></div></div>
+      <div><h2 class="dn">▼ Top losers <span>24h, USD</span></h2><div id="lose"></div></div>
     </div>
-    <h2 style="margin-top:14px">सिग्नल लॉग <span>स्क्रीन में आए/गए (इस सेशन में)</span></h2>
-    <div class="log" id="log"><div class="nm" id="logPh">अभी तक कोई बदलाव नहीं।</div></div>
+    <h2 style="margin-top:14px">Signal log <span>Entered/left screen (this session)</span></h2>
+    <div class="log" id="log"><div class="nm" id="logPh">No changes yet.</div></div>
   </div>
 </section>
 
 <section class="grid">
   <div class="card chart" id="volCard">
-    <h2>24h वॉल्यूम, कॉइन के हिसाब से (USD) <span>सुनहरी लाइन = आपकी वॉल्यूम सीमा</span></h2>
+    <h2>24h volume by coin (USD) <span>Gold line = your volume limit</span></h2>
     <svg id="vchart" height="300" role="img" aria-label="24 hour volume by coin"></svg>
     <div class="tip" id="vtip"></div>
   </div>
   <div class="card">
-    <h2>स्क्रीन का हाल <span>सभी पेयर्स</span></h2>
+    <h2>Screen status <span>All pairs</span></h2>
     <div class="donutw"><svg id="donut" viewBox="0 0 120 120" width="170" height="170"></svg>
     <div class="leg" id="leg"></div></div>
-    <h2 style="margin-top:14px">करेंसी के हिसाब से पास <span>पेयर्स</span></h2>
+    <h2 style="margin-top:14px">Passing by quote currency <span>pairs</span></h2>
     <div id="byq"></div>
   </div>
 </section>
 
 <section class="card">
-  <h2>सभी पेयर्स <span id="cnt"></span></h2>
+  <h2>All pairs <span id="cnt"></span></h2>
   <div class="filters">
-    <input id="q" type="search" placeholder="खोजें: BTC, Solana, AUD…" aria-label="Search">
+    <input id="q" type="search" placeholder="Search: BTC, Solana, AUD…" aria-label="Search">
     <div class="chips" id="curChips"></div>
-    <select id="dir" aria-label="Direction"><option value="">ऊपर + नीचे</option><option value="up">सिर्फ़ ऊपर ▲</option><option value="down">सिर्फ़ नीचे ▼</option></select>
+    <select id="dir" aria-label="Direction"><option value="">Up + Down</option><option value="up">Only up ▲</option><option value="down">Only down ▼</option></select>
     <label class="ck">Min Vol $<input id="vol" type="number" min="0" step="1" value="10" style="width:80px">M</label>
-    <label class="ck"><input id="only" type="checkbox">सिर्फ़ स्क्रीन वाले</label>
-    <button id="reset" type="button">रीसेट</button>
+    <label class="ck"><input id="only" type="checkbox">Only screen matches</label>
+    <button id="reset" type="button">Reset</button>
   </div>
   <div class="scroll">
   <table>
     <thead><tr>
-      <th data-k="pair">पेयर</th><th data-k="name">नाम</th><th data-k="price">कीमत</th>
+      <th data-k="pair">Pair</th><th data-k="name">Name</th><th data-k="price">Price</th>
       <th data-k="h1">1h %</th><th data-k="chg" class="on">24h %</th><th data-k="d7">7d %</th>
-      <th data-k="range">24h रेंज (USD)</th><th data-k="volusd">24h वॉल्यूम ($)</th><th data-k="sig">सिग्नल</th><th data-k="spark">7 दिन</th>
+      <th data-k="range">24h range (USD)</th><th data-k="volusd">24h volume ($)</th><th data-k="sig">Signal</th><th data-k="spark">7 days</th>
     </tr></thead>
-    <tbody id="tb"><tr><td colspan="10">लोड हो रहा है…</td></tr></tbody>
+    <tbody id="tb"><tr><td colspan="10">Loading…</td></tr></tbody>
   </table>
   </div>
-  <p class="note">सुनहरी लाइन = आपकी स्क्रीन में पास (24h वॉल्यूम ऊपर दी गई सीमा से ज़्यादा और 24h बदलाव % शर्त से ज़्यादा)। "तेज़ी/मंदी" सिर्फ़ इसी शर्त का लेबल है, खरीद-बिक्री की सलाह नहीं। वॉल्यूम = सभी एक्सचेंजों का कुल कॉइन वॉल्यूम (एक पेयर का नहीं)। 1h, 7d, रेंज और 7 दिन का ग्राफ़ USD में है। डेटा: CoinGecko मुफ़्त API। यह निवेश सलाह नहीं है।</p>
+  <p class="note">Gold line = passes your screen (24h volume above the limit and |24h change| above the % condition). "Bullish/Bearish" only labels this condition, it is not a buy/sell call. Volume = total coin volume across all exchanges (not one pair). 1h, 7d, range and 7-day chart are in USD. Data: CoinGecko free API. Not investment advice.</p>
 </section>
 </main>
 
@@ -205,7 +205,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 /* controls */
 const segBtns=[...$("thrSeg").querySelectorAll("button")];
 const curChips=$("curChips");
-["","USD","AUD","EUR","GBP","JPY","CAD","INR","BTC"].forEach(q=>{const b=el("button","chip",q||"सभी");b.type="button";b.dataset.q=q;b.onclick=()=>{S.cur=q;S.coin="";sync();render()};curChips.appendChild(b)});
+["","USD","AUD","EUR","GBP","JPY","CAD","INR","BTC"].forEach(q=>{const b=el("button","chip",q||"All");b.type="button";b.dataset.q=q;b.onclick=()=>{S.cur=q;S.coin="";sync();render()};curChips.appendChild(b)});
 function sync(){
   segBtns.forEach(b=>b.classList.toggle("on",+b.dataset.t===+S.thr));
   [...curChips.children].forEach(b=>b.classList.toggle("on",b.dataset.q===S.cur));
@@ -247,7 +247,7 @@ function sparkSvg(p,up){
 
 function kpis(){
   const usd=rows.filter(r=>r.q==="USD"&&r.sym!=="USDT");
-  const hits=rows.filter(isHit);$("kHit").textContent=hits.length;$("kHitS").textContent=rows.length+" पेयर्स में से · "+hits.filter(r=>r.chg>0).length+" ▲ / "+hits.filter(r=>r.chg<0).length+" ▼";
+  const hits=rows.filter(isHit);$("kHit").textContent=hits.length;$("kHitS").textContent=rows.length+" pairs · "+hits.filter(r=>r.chg>0).length+" ▲ / "+hits.filter(r=>r.chg<0).length+" ▼";
   for(const [s,v,ss] of [["BTC","kBtc","kBtcS"],["ETH","kEth","kEthS"]]){const r=rows.find(x=>x.pair===s+"/USD");if(!r)continue;$(v).textContent="$"+fmtP(r.price,"USD");const e=$(ss);e.textContent="24h "+pct(r.chg)+(r.h1!=null?" · 1h "+pct(r.h1):"");e.className="s "+cls(r.chg)}
   const up=usd.filter(r=>r.chg>0).length,dn=usd.filter(r=>r.chg<0).length;
   $("kMood").textContent=up+" ▲  "+dn+" ▼";$("kMood").className="v "+(up>dn?"up":dn>up?"dn":"");$("kMoodBar").style.width=(usd.length?up/usd.length*100:50)+"%";
@@ -272,13 +272,13 @@ function chart(){
   const bw=(W-pad.l-pad.r)/data.length;
   for(const t of [S.thr,-S.thr]){mk2("line",{x1:pad.l,x2:W-pad.r,y1:y(t),y2:y(t),stroke:"#f5b942","stroke-dasharray":"4 4","stroke-width":1,opacity:.7})}
   mk2("line",{x1:pad.l,x2:W-pad.r,y1:y(0),y2:y(0),stroke:"#22304d"});
-  const tx=mk2("text",{x:W-pad.r,y:y(S.thr)-4,"text-anchor":"end"});tx.textContent="+"+S.thr+"% शर्त";
+  const tx=mk2("text",{x:W-pad.r,y:y(S.thr)-4,"text-anchor":"end"});tx.textContent="+"+S.thr+"% condition";
   const tip=$("tip");
   data.forEach((r,i)=>{const x=pad.l+i*bw+bw*.15,w=bw*.7,y0=y(0),y1=y(r.chg);const hit=isHit(r);
     const b=mk2("rect",{x,y:Math.min(y0,y1),width:Math.max(1,w),height:Math.max(1,Math.abs(y1-y0)),rx:2,fill:r.chg>=0?"#22c55e":"#ef4444",opacity:hit?1:.45,class:"bar"});
     if(hit)mk2("rect",{x:x-1,y:Math.min(y0,y1)-1,width:w+2,height:Math.abs(y1-y0)+2,fill:"none",stroke:"#f5b942","stroke-width":1.2,rx:2,"pointer-events":"none"});
     const lb=mk2("text",{x:x+w/2,y:H-pad.b+14,"text-anchor":"middle"});lb.textContent=r.sym;if(bw<26){lb.setAttribute("transform","rotate(-60 "+(x+w/2)+" "+(H-pad.b+14)+")");lb.setAttribute("text-anchor","end")}
-    b.addEventListener("mousemove",e=>{const c=$("chartCard").getBoundingClientRect();tip.textContent=r.name+" · $"+fmtP(r.price,"USD")+" · 24h "+pct(r.chg)+" · Vol $"+fmtV(r.volusd)+(hit?" · स्क्रीन ✓":"");let lx=e.clientX-c.left+12;if(lx>c.width-tip.offsetWidth-8)lx=e.clientX-c.left-tip.offsetWidth-12;tip.style.left=lx+"px";tip.style.top=(e.clientY-c.top-34)+"px";tip.style.opacity=1});
+    b.addEventListener("mousemove",e=>{const c=$("chartCard").getBoundingClientRect();tip.textContent=r.name+" · $"+fmtP(r.price,"USD")+" · 24h "+pct(r.chg)+" · Vol $"+fmtV(r.volusd)+(hit?" · screen ✓":"");let lx=e.clientX-c.left+12;if(lx>c.width-tip.offsetWidth-8)lx=e.clientX-c.left-tip.offsetWidth-12;tip.style.left=lx+"px";tip.style.top=(e.clientY-c.top-34)+"px";tip.style.opacity=1});
     b.addEventListener("mouseleave",()=>tip.style.opacity=0);
     b.addEventListener("click",()=>pick(r.sym));
   });
@@ -290,10 +290,10 @@ function table(){
   const val=r=>S.sortK==="sig"?sigOf(r)*1000+(r.chg||0):S.sortK==="range"?(r.hi&&r.lo?(r.cur-r.lo)/((r.hi-r.lo)||1):null):S.sortK==="spark"?r.d7:r[S.sortK];
   v.sort((a,b)=>{let x=val(a),y=val(b);if(typeof x==="string")return S.asc?x.localeCompare(y):y.localeCompare(x);x=x??-Infinity;y=y??-Infinity;return S.asc?x-y:y-x});
   document.querySelectorAll("th").forEach(th=>{th.classList.toggle("on",th.dataset.k===S.sortK);th.classList.toggle("asc",th.dataset.k===S.sortK&&S.asc)});
-  $("cnt").textContent=v.length+" / "+rows.length+" दिख रहे हैं";
+  $("cnt").textContent=v.length+" / "+rows.length+" shown";
   const maxV=Math.max(1,...rows.map(r=>r.volusd||0));
   const tb=$("tb");tb.textContent="";
-  if(!v.length){const tr=tb.insertRow(),td=tr.insertCell();td.colSpan=10;td.textContent="इन फ़िल्टर से कोई पेयर नहीं मिला।";return}
+  if(!v.length){const tr=tb.insertRow(),td=tr.insertCell();td.colSpan=10;td.textContent="No pairs match these filters.";return}
   for(const r of v){const tr=tb.insertRow();const hit=isHit(r);if(hit)tr.className="hit";
     if(prevPrice[r.pair]!=null&&prevPrice[r.pair]!==r.price)tr.classList.add("flash");
     const td=(x,c)=>{const t=tr.insertCell();if(x instanceof Node)t.appendChild(x);else t.textContent=x;if(c)t.className=c;return t};
@@ -303,7 +303,7 @@ function table(){
     td(pct(r.d7),cls(r.d7));
     if(r.hi!=null&&r.lo!=null){const w=el("span");w.textContent="$"+fmtP(r.lo,"USD")+" – $"+fmtP(r.hi,"USD");const vb=el("span","vb");const i=el("i");i.style.width=Math.max(3,Math.min(100,(r.cur-r.lo)/((r.hi-r.lo)||1)*100))+"%";i.style.background="var(--gold)";vb.appendChild(i);w.appendChild(vb);td(w)}else td("—");
     {const w=el("span",null,"$"+fmtV(r.volusd));const vb=el("span","vb");const i=el("i");i.style.width=Math.max(2,Math.sqrt((r.volusd||0)/maxV)*100)+"%";vb.appendChild(i);w.appendChild(vb);td(w)}
-    const sg=sigOf(r);td(el("span","pill "+(sg>0?"up":sg<0?"dn":"n"),sg>0?"तेज़ी ✓":sg<0?"मंदी ✓":"—"));
+    const sg=sigOf(r);td(el("span","pill "+(sg>0?"up":sg<0?"dn":"n"),sg>0?"Bullish ✓":sg<0?"Bearish ✓":"—"));
     const sp=sparkSvg(r.spark,(r.d7??0)>=0);td(sp||"—");
   }
 }
@@ -311,8 +311,8 @@ function table(){
 function logChanges(){
   const now=new Set(rows.filter(isHit).map(r=>r.pair));
   if(prevHit){const t=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});const box=$("log");let added=0;
-    for(const p of now)if(!prevHit.has(p)){const r=rows.find(x=>x.pair===p);const d=el("div",null,t+"  ✚ "+p+" स्क्रीन में आया ("+pct(r.chg)+")");d.className=r.chg>0?"up":"dn";box.prepend(d);added++}
-    for(const p of prevHit)if(!now.has(p)){box.prepend(el("div","nm",t+"  ✖ "+p+" स्क्रीन से बाहर"))}
+    for(const p of now)if(!prevHit.has(p)){const r=rows.find(x=>x.pair===p);const d=el("div",null,t+"  ✚ "+p+" entered screen ("+pct(r.chg)+")");d.className=r.chg>0?"up":"dn";box.prepend(d);added++}
+    for(const p of prevHit)if(!now.has(p)){box.prepend(el("div","nm",t+"  ✖ "+p+" left screen"))}
     const ph=$("logPh");if(ph&&box.children.length>1)ph.remove();
     if(added&&S.snd)beep(880);
   }
@@ -328,23 +328,23 @@ function vchart(){
   const y=v=>pad.t+(H-pad.t-pad.b)*(1-(Math.log10(Math.max(v,10**lmin))-lmin)/((lmax-lmin)||1));
   const bw=(W-pad.l-pad.r)/data.length,tip=$("vtip");
   [1e6,1e7,1e8,1e9,1e10].forEach(g=>{if(Math.log10(g)<lmin||Math.log10(g)>lmax)return;mk2("line",{x1:pad.l,x2:W-pad.r,y1:y(g),y2:y(g),stroke:"#22304d"});const t=mk2("text",{x:pad.l+2,y:y(g)-3});t.textContent="$"+fmtV(g)});
-  const th=S.vol*1e6;if(th>0&&Math.log10(th)>=lmin){mk2("line",{x1:pad.l,x2:W-pad.r,y1:y(th),y2:y(th),stroke:"#f5b942","stroke-dasharray":"4 4"});const t=mk2("text",{x:W-pad.r,y:y(th)-4,"text-anchor":"end"});t.textContent="$"+S.vol+"M सीमा"}
+  const th=S.vol*1e6;if(th>0&&Math.log10(th)>=lmin){mk2("line",{x1:pad.l,x2:W-pad.r,y1:y(th),y2:y(th),stroke:"#f5b942","stroke-dasharray":"4 4"});const t=mk2("text",{x:W-pad.r,y:y(th)-4,"text-anchor":"end"});t.textContent="$"+S.vol+"M limit"}
   data.forEach((r,i)=>{const x=pad.l+i*bw+bw*.15,w=bw*.7,yy=y(r.volusd),hit=isHit(r);
     const b=mk2("rect",{x,y:yy,width:Math.max(1,w),height:Math.max(1,H-pad.b-yy),rx:2,fill:"#4da3ff",opacity:r.volusd>th?.95:.35,class:"bar"});
     if(hit)mk2("rect",{x:x-1,y:yy-1,width:w+2,height:H-pad.b-yy+2,fill:"none",stroke:"#f5b942","stroke-width":1.2,rx:2,"pointer-events":"none"});
     const lb=mk2("text",{x:x+w/2,y:H-pad.b+14,"text-anchor":"middle"});lb.textContent=r.sym;if(bw<26){lb.setAttribute("transform","rotate(-60 "+(x+w/2)+" "+(H-pad.b+14)+")");lb.setAttribute("text-anchor","end")}
-    b.addEventListener("mousemove",e=>{const c=$("volCard").getBoundingClientRect();tip.textContent=r.name+" · Vol $"+fmtV(r.volusd)+" · 24h "+pct(r.chg)+(hit?" · स्क्रीन ✓":"");let lx=e.clientX-c.left+12;if(lx>c.width-tip.offsetWidth-8)lx=e.clientX-c.left-tip.offsetWidth-12;tip.style.left=lx+"px";tip.style.top=(e.clientY-c.top-34)+"px";tip.style.opacity=1});
+    b.addEventListener("mousemove",e=>{const c=$("volCard").getBoundingClientRect();tip.textContent=r.name+" · Vol $"+fmtV(r.volusd)+" · 24h "+pct(r.chg)+(hit?" · screen ✓":"");let lx=e.clientX-c.left+12;if(lx>c.width-tip.offsetWidth-8)lx=e.clientX-c.left-tip.offsetWidth-12;tip.style.left=lx+"px";tip.style.top=(e.clientY-c.top-34)+"px";tip.style.opacity=1});
     b.addEventListener("mouseleave",()=>tip.style.opacity=0);b.addEventListener("click",()=>pick(r.sym));
   });
 }
 function donut(){
   const up=rows.filter(r=>isHit(r)&&r.chg>0).length,dn=rows.filter(r=>isHit(r)&&r.chg<0).length,no=rows.length-up-dn;
   const svg=$("donut"),NS="http://www.w3.org/2000/svg";while(svg.firstChild)svg.removeChild(svg.firstChild);
-  const parts=[[up,"#22c55e","तेज़ी (पास)"],[dn,"#ef4444","मंदी (पास)"],[no,"#2a3a5c","शर्त पूरी नहीं"]];const C=2*Math.PI*48;let off=0;
+  const parts=[[up,"#22c55e","Bullish (pass)"],[dn,"#ef4444","Bearish (pass)"],[no,"#2a3a5c","Not passing"]];const C=2*Math.PI*48;let off=0;
   for(const [n,c] of parts){if(!n)continue;const e=document.createElementNS(NS,"circle");const L=n/rows.length*C;
     for(const [k,v] of Object.entries({cx:60,cy:60,r:48,fill:"none",stroke:c,"stroke-width":16,"stroke-dasharray":L+" "+(C-L),"stroke-dashoffset":-off,transform:"rotate(-90 60 60)"}))e.setAttribute(k,v);svg.appendChild(e);off+=L}
   const t=document.createElementNS(NS,"text");t.setAttribute("x",60);t.setAttribute("y",58);t.setAttribute("text-anchor","middle");t.setAttribute("fill","#eef3fb");t.setAttribute("font-size","22");t.setAttribute("font-weight","700");t.textContent=up+dn;svg.appendChild(t);
-  const t2=document.createElementNS(NS,"text");t2.setAttribute("x",60);t2.setAttribute("y",76);t2.setAttribute("text-anchor","middle");t2.setAttribute("fill","#8ea0bf");t2.setAttribute("font-size","10");t2.textContent="/ "+rows.length+" पास";svg.appendChild(t2);
+  const t2=document.createElementNS(NS,"text");t2.setAttribute("x",60);t2.setAttribute("y",76);t2.setAttribute("text-anchor","middle");t2.setAttribute("fill","#8ea0bf");t2.setAttribute("font-size","10");t2.textContent="/ "+rows.length+" pass";svg.appendChild(t2);
   const leg=$("leg");leg.textContent="";for(const [n,c,l] of parts){const d=el("div");const i=el("i");i.style.background=c;d.appendChild(i);d.appendChild(document.createTextNode(l+": "+n));leg.appendChild(d)}
   const box=$("byq");box.textContent="";
   for(const q of QUOTES){const rs=rows.filter(r=>r.q===q);if(!rs.length)continue;const u=rs.filter(r=>isHit(r)&&r.chg>0).length,d=rs.filter(r=>isHit(r)&&r.chg<0).length;
@@ -353,21 +353,21 @@ function donut(){
 function render(){if(!rows.length)return;kpis();movers();chart();vchart();donut();table()}
 
 async function load(){
-  $("st").innerHTML='<span class="dot load"></span>अपडेट हो रहा है…';
+  $("st").innerHTML='<span class="dot load"></span>Updating…';
   try{
     const [a,b]=await Promise.allSettled([fetch(U1,{cache:"no-store"}),fetch(U2,{cache:"no-store"})]);
-    if(a.status!=="fulfilled"||!a.value.ok)throw new Error(a.status==="fulfilled"?("HTTP "+a.value.status+(a.value.status===429?" (रिक्वेस्ट लिमिट)":"")):"इंटरनेट/कनेक्शन");
+    if(a.status!=="fulfilled"||!a.value.ok)throw new Error(a.status==="fulfilled"?("HTTP "+a.value.status+(a.value.status===429?" (rate limit)":"")):"internet/connection");
     const sp=await a.value.json();
     if(b.status==="fulfilled"&&b.value.ok){try{const arr=await b.value.json();if(Array.isArray(arr))mk=Object.fromEntries(arr.map(x=>[x.id,x]))}catch(e){}}
     prevPrice=Object.fromEntries(rows.map(r=>[r.pair,r.price]));
-    rows=build(sp);if(!rows.length)throw new Error("खाली जवाब");
+    rows=build(sp);if(!rows.length)throw new Error("empty response");
     render();logChanges();firstOk=true;
-    $("st").innerHTML='<span class="dot"></span>लाइव';
-    $("upd").textContent="अपडेट: "+new Date().toLocaleTimeString("en-IN");
-  }catch(e){const s=$("st");s.innerHTML='<span class="dot err"></span>';s.appendChild(el("span","err","अपडेट नहीं हुआ: "+e.message+" · 1 मिनट में फिर कोशिश"))}
+    $("st").innerHTML='<span class="dot"></span>Live';
+    $("upd").textContent="Updated: "+new Date().toLocaleTimeString("en-IN");
+  }catch(e){const s=$("st");s.innerHTML='<span class="dot err"></span>';s.appendChild(el("span","err","Update failed: "+e.message+" · retrying in 1 minute"))}
   next=Date.now()+60000;
 }
-setInterval(()=>{if(!next)return;const s=Math.max(0,Math.round((next-Date.now())/1000));$("cd").textContent="अगला अपडेट "+s+"s";if(Date.now()>=next){next=Date.now()+60000;load()}},1000);
+setInterval(()=>{if(!next)return;const s=Math.max(0,Math.round((next-Date.now())/1000));$("cd").textContent="Next update "+s+"s";if(Date.now()>=next){next=Date.now()+60000;load()}},1000);
 const ro=new ResizeObserver(()=>{if(rows.length){chart();vchart()}});ro.observe($("chartCard"));ro.observe($("volCard"));
 sync();load();
 }
